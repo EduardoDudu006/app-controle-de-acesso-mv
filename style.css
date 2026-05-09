@@ -1,0 +1,179 @@
+:root {
+    --primary: #008C77;
+    --secondary: #214B63;
+    --bg: #eef2f3;
+    --white: #ffffff;
+    --text: #333;
+    --border: #d1d9e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+header {
+    background: var(--white);
+    color: var(--white);
+    padding: 1.4rem 0;
+    border-bottom: 5px solid var(--primary);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+
+.header-container {
+    max-width: 1100px;
+    height: 60px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: none;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+}
+.logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none !important;
+    background: transparent !important;
+    padding: 0;
+}
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+.brand-main {
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #333;
+}
+.brand-sub {
+    font-size: 1em; opacity: 0.8;
+    color: #333;
+}
+.clock-display {
+    font-size: 1.2rem;
+    text-align: right;
+    color: #333;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+.form-container {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+.form-header {
+    background: #f8fafb;
+    padding: 25px 40px;
+    border-bottom: 1px solid #eee;
+}
+.form-header h2 {color: var(--secondary);}
+
+form { padding: 30px 40px; }
+.form-section { margin-bottom: 30px; }
+.form-section h3 {
+    font-size: 1rem;
+    color: var(--secondary);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+.step {
+    background: var(--primary);
+    color: white;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 0.85rem; font-weight: 600; color: var(--secondary); }
+
+/* PADRONIZAÇÃO TOTAL: Todos agora são <input> */
+input {
+    width: 100%;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 140, 119, 0.1);
+}
+
+.readonly { background-color: #f1f3f5; color: #777; border-style: dashed; cursor: not-allowed; }
+
+.form-footer { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; display: flex; justify-content: flex-end; }
+.btn-submit { background: var(--primary); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.btn-submit:hover { background: var(--secondary); transform: translateY(-2px); }
+
+.conferencia-area {
+    margin-top: 20px;
+    border-top: 4px solid var(--primary);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.resumo-grid {
+    padding: 30px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.resumo-item {
+    font-size: 0.9rem;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.resumo-item strong {
+    color: var(--secondary);
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) { .resumo-grid { grid-template-columns: 1fr; } }
+
+
+footer { text-align: center; color: #888; font-size: 0.8rem; }
+
+@media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }

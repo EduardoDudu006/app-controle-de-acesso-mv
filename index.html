@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MV Sistemas - Controle de Acesso</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-box">
+                    <img src="imagem/logo_MV.png" alt="logo MV">
+                </div>
+                <div class="brand">
+                    <span class="brand-main">MV SISTEMAS</span>
+                    <span class="brand-sub">Sistemas de Gestão</span>
+                </div>
+            </div>
+            <div class="clock-display" id="live-clock"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Controle de Acesso ao Empresarial</h2>
+                <p>Registro dinâmico de visitantes e prestadores - Portaria Integrada.</p>
+            </div>
+
+            <form id="formAcesso">
+                <!-- Seção 1: Tempo -->
+                <div class="form-section">
+                    <h3><span class="step">1</span> Registro de Tempo</h3>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label>Data</label>
+                            <input type="text" id="dataAtual" class="readonly" readonly>
+                        </div>
+                        <div class="field">
+                            <label>Hora de Entrada</label>
+                            <input type="time" id="horaEntrada" required>
+                        </div>
+                        <div class="field">
+                            <label>Hora de Saída</label>
+                            <input type="time" id="horaSaida">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Identificação -->
+                <div class="form-section">
+                    <h3><span class="step">2</span> Identificação do Visitante</h3>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Nome e Sobrenome</label>
+                            <input type="text" id="nome" placeholder="Digite o nome completo" required>
+                        </div>
+                        <div class="field">
+                            <label>Documento</label>
+                            <input type="text" id="documento" placeholder="RG ou CPF" required>
+                        </div>
+                        <div class="field">
+                            <label>Setor do Colaborador (Destino)</label>
+                            <input type="text" id="setor" list="lista-setores" placeholder="Busque ou digite o setor..." required>
+                            <datalist id="lista-setores">
+                                <option value="Comercial">
+                                <option value="Dcaf">
+                                <option value="Diretoria">
+                                <option value="Gente & Gestão">
+                                <option value="Green Papper">
+                                <option value="Inovação">
+                                <option value="Marketing">
+                                <option value="Restaurante">
+                                <option value="Serviços Técnicos">
+                                <option value="Sistemas">
+                                <option value="TIC">
+                                <option value="Universidade">
+                            </datalist>
+                        </div>
+                        <div class="field">
+                            <label>Contato</label>
+                            <input type="text" id="contato" placeholder="(00) 00000-0000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 3: Finalidade -->
+                <div class="form-section">
+                    <h3><span class="step">3</span> Informações Profissionais</h3>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Empresa</label>
+                            <input type="text" id="empresa" list="lista-empresas" placeholder="Busque ou digite a empresa..." required>
+                            <datalist id="lista-empresas">
+                                <option value="A Geradora">
+                                <option value="Adlim">
+                                <option value="Agrolab">
+                                <option value="Air Tech">
+                                <option value="Além do Pão">
+                                <option value="AlphaLux">
+                                <option value="Andesus">
+                                <option value="APDA">
+                                <option value="Arquiteta">
+                                <option value="Arme">
+                                <option value="Atacamax">
+                                <option value="Azevedo Pescados">
+                                <option value="Banco Itaú">
+                                <option value="Banco Pine">
+                                <option value="Banco Safra">
+                                <option value="Bella VItta">
+                                <option value="Berg Serralharia">
+                                <option value="BidWeb">
+                                <option value="Brastemp">
+                                <option value="Braspress">
+                                <option value="Bravi">
+                                <option value="BRK-Compesa">
+                                <option value="Caderode">
+                                <option value="Capyba">
+                                <option value="Cartório">
+                                <option value="Casa Rosa">
+                                <option value="Ceasa">
+                                <option value="Chaveiro">
+                                <option value="Coco Novo">
+                                <option value="Copiadora Nacional">
+                                <option value="Da Fonte Advogados">
+                                <option value="Dell">
+                                <option value="Dimep">
+                                <option value="Disfá">
+                                <option value="Divibem">
+                                <option value="Divina Palha">
+                                <option value="Dr Geladeira">
+                                <option value="Enbracon">
+                                <option value="Encanto Comércio">
+                                <option value="Esteira & Cia">
+                                <option value="Extermine">
+                                <option value="Fedex">
+                                <option value="Fesex">
+                                <option value="Finacap">
+                                <option value="Fire Prevention">
+                                <option value="Fruta Pluss">
+                                <option value="Gás Óleo">
+                                <option value="Gataz">
+                                <option value="Gera Mais">
+                                <option value="Giga +">
+                                <option value="Gomes Reboque">
+                                <option value="GPS Horti Frut">
+                                <option value="Granmac">
+                                <option value="Hospital do Câncer">
+                                <option value="Hotel Marante">
+                                <option value="IIdentifik">
+                                <option value="Infinito">
+                                <option value="Innova Transporte">
+                                <option value="Innovatech">
+                                <option value="Innovex">
+                                <option value="Inspirale Móveis">
+                                <option value="Instala Infra">
+                                <option value="Interne">
+                                <option value="Jaguar">
+                                <option value="Jamef">
+                                <option value="KarneKeijo">
+                                <option value="LVA Eletrônica">
+                                <option value="Madis">
+                                <option value="Mapros">
+                                <option value="Masterboi">
+                                <option value="Mdin">
+                                <option value="Mesa Farta">
+                                <option value="MF Mecânica Fraga">
+                                <option value="Mobi">
+                                <option value="Moura Vidros">
+                                <option value="MV Extintores">
+                                <option value="Nagem">
+                                <option value="Natulav">
+                                <option value="Netsoft">
+                                <option value="Nix">
+                                <option value="Nordeste Café">
+                                <option value="Novocred">
+                                <option value="Noxtec">
+                                <option value="Padeirão">
+                                <option value="Particular">
+                                <option value="Pool Piscina">
+                                <option value="Positivo Tecnologia">
+                                <option value="Procenge">
+                                <option value="Prolucmar">
+                                <option value="Quântico Sinalização">
+                                <option value="Ray">
+                                <option value="Real Hospital Português">
+                                <option value="Recicle">
+                                <option value="Rede Vila Galé">
+                                <option value="Redemed">
+                                <option value="RHP">
+                                <option value="Rota Recife">
+                                <option value="S.O.S Motoboy">
+                                <option value="S10 Soluções">
+                                <option value="Secretaria de Saúde de Goias">
+                                <option value="Seg Eletrônica">
+                                <option value="Seg Vigilância">
+                                <option value="Selva Podas">
+                                <option value="Sena & Maranhão">
+                                <option value="Shop Variedades">
+                                <option value="SL Móveis Planejados">
+                                <option value="Sotere">
+                                <option value="Stemac">
+                                <option value="TecClima">
+                                <option value="Thyssenkrupp">
+                                <option value="Transaero">
+                                <option value="Tunamis">
+                                <option value="Ultragás">
+                                <option value="VDX Comunicação">
+                                <option value="Vicar">
+                                <option value="WATI">
+                                <option value="WB Perfuração e Manutenção de Poços">
+                                <option value="Zartic">
+                            </datalist>
+                        </div>
+                        <div class="field">
+                            <label>Atividade / Motivo</label>
+                            <input type="text" id="atividade" list="lista-atividades" placeholder="Busque ou digite o motivo..." required>
+                            <datalist id="lista-atividades">
+                                <option value="Entrega">
+                                <option value="Entrevista">
+                                <option value="Manutenção das Câmeras">
+                                <option value="Manutenção das Cancelas e Portões">
+                                <option value="Manutenção do Gerador">
+                                <option value="Manutenção dos Ar condicionados">
+                                <option value="Manutenção dos Purificadores de Água">
+                                <option value="Manutenção Elétrica">
+                                <option value="Manutenção Hidráulica">
+                                <option value="Reunião">
+                                <option value="Visita">
+                                <option value="Visita Técnica ao Espaço de Eventos">
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn-submit">FINALIZAR CADASTRO</button>
+                </div>
+            </form>
+
+        <div id="conferencia" class="conferencia-area" style="display: none;">
+            <div class="form-header" style="background: #eef9f7;">
+                <h2 style="color: var(--primary);">Conferir Dados</h2>
+                <p>Verifique as informações antes de realizar o envio oficial.</p>
+            </div>
+            <div id="dadosResumo" class="resumo-grid">
+                <!-- Preenchido via JS -->
+            </div>
+            <div class="form-footer">
+                <button type="button" id="btnEnviarEmail" class="btn-submit" style="background: var(--secondary);">
+                    CONFIRMAR E ENVIAR E-MAIL
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- ... -->
+
+        </div>
+    </main>
+
+    <footer>
+        Empresarial MV | ADS 3º Período &copy; 2024
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
